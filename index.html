@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeenZen - AI-Powered Mental Health Support for Teens</title>
+  <meta name="description" content="TeenZen connects teens with licensed therapists through AI-powered sessions, real-time clinical intelligence, and automated documentation." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#2EC4B6',
+            dark: '#1F2933',
+            light: '#F0FDF9',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .gradient-text { background: linear-gradient(135deg, #2EC4B6, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-glow { background: radial-gradient(ellipse at 50% 0%, rgba(46,196,182,0.15) 0%, transparent 70%); }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(46,196,182,0.15); }
+    .pulse-dot { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.2); } }
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  </style>
+</head>
+<body class="bg-light text-dark">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-light/80 border-b border-brand/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 3c-4.97 0-9 3.58-9 8 0 2.1.84 4.03 2.25 5.5L4 21l4.5-1.25C9.97 20.56 10.95 21 12 21c4.97 0 9-3.58 9-8s-4.03-8-9-8z"/></svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight">TeenZen</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-dark/60">
+        <a href="#features" class="hover:text-brand transition-colors">Features</a>
+        <a href="#how-it-works" class="hover:text-brand transition-colors">How It Works</a>
+        <a href="#pricing" class="hover:text-brand transition-colors">Pricing</a>
+        <a href="#faq" class="hover:text-brand transition-colors">FAQ</a>
+      </div>
+      <a href="https://cdw8481.github.io/teen.zen/chat/" class="bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20">
+        Open App
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center justify-center hero-glow pt-20">
+    <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+      <div class="fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand/10 text-brand text-sm font-semibold mb-8">
+          <span class="w-2 h-2 rounded-full bg-brand pulse-dot"></span>
+          Now Live - Join the Beta
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+          <span class="gradient-text">AI-Powered</span><br/>
+          Mental Health Support<br/>
+          <span class="text-brand">for Teens</span>
+        </h1>
+        <p class="text-lg md:text-xl text-dark/60 max-w-2xl mx-auto mb-10 leading-relaxed">
+          TeenZen connects teens with licensed therapists through AI-powered video sessions, real-time clinical intelligence, and automated SOAP documentation.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://cdw8481.github.io/teen.zen/chat/" class="bg-brand text-white px-8 py-4 rounded-2xl text-lg font-bold hover:bg-brand/90 transition-all shadow-xl shadow-brand/30 hover:shadow-brand/40 hover:scale-105">
+            Start Free Today
+          </a>
+          <a href="#features" class="px-8 py-4 rounded-2xl text-lg font-bold border-2 border-dark/10 hover:border-brand/40 transition-all hover:scale-105">
+            See Features
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 fade-in">
+        <div class="p-6 rounded-2xl bg-white shadow-sm border border-brand/10">
+          <p class="text-3xl font-black text-brand">4</p>
+          <p class="text-sm text-dark/50 mt-1">Languages</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-sm border border-brand/10">
+          <p class="text-3xl font-black text-brand">24/7</p>
+          <p class="text-sm text-dark/50 mt-1">AI Support</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-sm border border-brand/10">
+          <p class="text-3xl font-black text-brand">HIPAA</p>
+          <p class="text-sm text-dark/50 mt-1">Compliant Ready</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-sm border border-brand/10">
+          <p class="text-3xl font-black text-brand">100%</p>
+          <p class="text-sm text-dark/50 mt-1">Encrypted</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-sm font-bold uppercase tracking-widest text-brand mb-3">Platform Features</p>
+        <h2 class="text-4xl md:text-5xl font-black">Everything Teens &<br/>Therapists Need</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature cards -->
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2EC4B6" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">AI Chat Companion</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Compassionate AI chatbot powered by Llama 4, trained to support teens with empathy. Crisis detection built in with 988 Lifeline integration.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"><path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14M5 18h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Video Session Rooms</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">WebRTC-powered 1:1 video and audio sessions with in-session chat, recording consent, and background blur.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">AI Session Summaries</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Fathom-style automated notes. Choose SOAP clinical format or general summaries with key topics, action items, and notable moments.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Real-time Emotion Detection</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">MorphCast + Virtual Sapiens inspired AI that tracks patient emotion, body language, engagement, and eye contact during sessions.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Crisis Alert System</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Automatic keyword detection flags critical risk in real-time. Instant Slack + email alerts to assigned therapists. 988 Lifeline always shown.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-2 4-4 6-2-2-4-4.05-4-6a4 4 0 0 1 4-4z"/><path d="M12 12v10"/><path d="M8 22h8"/><path d="M7 16l5-4 5 4"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Agentic Clinical AI</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Tool-calling AI agent that queries patient data, analyzes risk, generates session notes, and compares engagement metrics on command.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Live Therapist Chat</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Bidirectional text chat between patients and their assigned therapist. Unread badges, real-time polling, and message history.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-cyan-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Coping Toolkit</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Interactive grounding exercises, guided breathing (box, 4-7-8, calm), body scans, emotion wheel, and self-care tools.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Mood Tracking & Journaling</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Daily mood check-ins, streak tracking, reflective journal prompts, weekly mood charts, and milestone achievements.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-gray-100 card-hover fade-in bg-light">
+          <div class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Safety Plans</h3>
+          <p class="text-sm text-dark/60 leading-relaxed">Personal crisis safety plans stored locally on device. Shareable with therapists. Built-in 988 and 741741 crisis resources.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-24 bg-light">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-sm font-bold uppercase tracking-widest text-brand mb-3">How It Works</p>
+        <h2 class="text-4xl md:text-5xl font-black">Simple for Teens,<br/>Powerful for Therapists</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center fade-in">
+          <div class="w-16 h-16 rounded-2xl bg-brand/10 flex items-center justify-center mx-auto mb-4 text-2xl font-black text-brand">1</div>
+          <h3 class="text-lg font-bold mb-2">Teen Signs Up</h3>
+          <p class="text-sm text-dark/60">Create a free account, verify email, and start chatting with the AI companion immediately. No credit card required.</p>
+        </div>
+        <div class="text-center fade-in">
+          <div class="w-16 h-16 rounded-2xl bg-brand/10 flex items-center justify-center mx-auto mb-4 text-2xl font-black text-brand">2</div>
+          <h3 class="text-lg font-bold mb-2">Matched with Therapist</h3>
+          <p class="text-sm text-dark/60">Auto-assigned to a licensed therapist who can view clinical data, chat history, and risk assessments through their dashboard.</p>
+        </div>
+        <div class="text-center fade-in">
+          <div class="w-16 h-16 rounded-2xl bg-brand/10 flex items-center justify-center mx-auto mb-4 text-2xl font-black text-brand">3</div>
+          <h3 class="text-lg font-bold mb-2">Live Sessions + AI Notes</h3>
+          <p class="text-sm text-dark/60">Join video sessions, get real-time emotion insights, and receive AI-generated SOAP notes and session summaries automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-sm font-bold uppercase tracking-widest text-brand mb-3">Pricing</p>
+        <h2 class="text-4xl md:text-5xl font-black">Plans for Everyone</h2>
+        <p class="text-dark/50 mt-3">Flexible pricing for teens, therapists, and institutions</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Free -->
+        <div class="rounded-2xl border border-gray-200 p-6 card-hover fade-in">
+          <p class="text-sm font-bold text-dark/40 uppercase tracking-widest">Free</p>
+          <p class="text-4xl font-black mt-2 mb-1">&euro;0</p>
+          <p class="text-sm text-dark/40 mb-6">forever</p>
+          <ul class="space-y-3 text-sm text-dark/70 mb-8">
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> 25 AI messages/day</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Basic mood tracking</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Journal prompts</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> 4 languages</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Safety plan</li>
+          </ul>
+          <a href="https://cdw8481.github.io/teen.zen/auth/register/" class="block text-center py-3 rounded-xl border-2 border-dark/10 font-bold text-sm hover:border-brand hover:text-brand transition-all">Get Started</a>
+        </div>
+
+        <!-- Premium -->
+        <div class="rounded-2xl border-2 border-brand p-6 card-hover fade-in relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-white text-xs font-bold px-3 py-1 rounded-full">Most Popular</div>
+          <p class="text-sm font-bold text-brand uppercase tracking-widest">Premium</p>
+          <p class="text-4xl font-black mt-2 mb-1">&euro;6.99</p>
+          <p class="text-sm text-dark/40 mb-6">/month</p>
+          <ul class="space-y-3 text-sm text-dark/70 mb-8">
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Unlimited AI chat</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Full mood analytics</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Guided wellness programs</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Smart journaling</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Priority support</li>
+          </ul>
+          <a href="https://cdw8481.github.io/teen.zen/auth/register/" class="block text-center py-3 rounded-xl bg-brand text-white font-bold text-sm hover:bg-brand/90 transition-all shadow-lg shadow-brand/20">Start Free Trial</a>
+        </div>
+
+        <!-- Therapist -->
+        <div class="rounded-2xl border border-gray-200 p-6 card-hover fade-in">
+          <p class="text-sm font-bold text-dark/40 uppercase tracking-widest">Therapist</p>
+          <p class="text-4xl font-black mt-2 mb-1">&euro;19</p>
+          <p class="text-sm text-dark/40 mb-6">/month</p>
+          <ul class="space-y-3 text-sm text-dark/70 mb-8">
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Up to 100 patients</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Video session rooms</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> AI session summaries</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Emotion detection</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Agentic clinical AI</li>
+          </ul>
+          <a href="https://cdw8481.github.io/teen.zen/auth/register/" class="block text-center py-3 rounded-xl border-2 border-dark/10 font-bold text-sm hover:border-brand hover:text-brand transition-all">Join as Therapist</a>
+        </div>
+
+        <!-- Schools -->
+        <div class="rounded-2xl border border-gray-200 p-6 card-hover fade-in">
+          <p class="text-sm font-bold text-dark/40 uppercase tracking-widest">Schools</p>
+          <p class="text-4xl font-black mt-2 mb-1">&euro;5</p>
+          <p class="text-sm text-dark/40 mb-6">/student/month</p>
+          <ul class="space-y-3 text-sm text-dark/70 mb-8">
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Campus-wide access</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Wellbeing dashboard</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Usage analytics</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Custom pricing</li>
+            <li class="flex items-start gap-2"><span class="text-brand mt-0.5">&#10003;</span> Therapist programs</li>
+          </ul>
+          <a href="mailto:contact@teenzen.com" class="block text-center py-3 rounded-xl border-2 border-dark/10 font-bold text-sm hover:border-brand hover:text-brand transition-all">Request Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 bg-light">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-sm font-bold uppercase tracking-widest text-brand mb-3">Testimonials</p>
+        <h2 class="text-4xl md:text-5xl font-black">What People Are Saying</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white border border-gray-100 card-hover fade-in">
+          <div class="flex items-center gap-1 mb-3">
+            <span class="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p class="text-sm text-dark/70 mb-4 italic">"TeenZen helped me feel less alone. The AI chatbot actually listens and the breathing exercises calm me down before tests. I finally told my therapist about my anxiety through the app."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand/10 flex items-center justify-center text-brand font-bold">S</div>
+            <div>
+              <p class="text-sm font-bold">Sarah, 16</p>
+              <p class="text-xs text-dark/40">Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-gray-100 card-hover fade-in">
+          <div class="flex items-center gap-1 mb-3">
+            <span class="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p class="text-sm text-dark/70 mb-4 italic">"The AI session summaries save me 20 minutes per session on documentation. The SOAP notes are clinically accurate and the crisis alerts have genuinely helped me intervene faster."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center text-purple-500 font-bold">D</div>
+            <div>
+              <p class="text-sm font-bold">Dr. Martinez</p>
+              <p class="text-xs text-dark/40">Licensed Therapist</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-gray-100 card-hover fade-in">
+          <div class="flex items-center gap-1 mb-3">
+            <span class="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p class="text-sm text-dark/70 mb-4 italic">"We deployed TeenZen across our campus and saw a 40% increase in students seeking mental health support. The anonymity of AI chat lowered the barrier to entry significantly."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500 font-bold">J</div>
+            <div>
+              <p class="text-sm font-bold">James Chen</p>
+              <p class="text-xs text-dark/40">School Counselor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-sm font-bold uppercase tracking-widest text-brand mb-3">FAQ</p>
+        <h2 class="text-4xl md:text-5xl font-black">Common Questions</h2>
+      </div>
+
+      <div class="space-y-4 fade-in">
+        <details class="rounded-2xl border border-gray-200 overflow-hidden group">
+          <summary class="px-6 py-4 cursor-pointer font-bold flex items-center justify-between hover:bg-light transition-colors">
+            Is TeenZen a replacement for therapy?
+            <span class="text-brand group-open:rotate-45 transition-transform text-xl">+</span>
+          </summary>
+          <p class="px-6 pb-4 text-sm text-dark/60">No. TeenZen is an AI-guided emotional growth platform that supplements professional care. It provides wellness tools, mood tracking, and AI chat support, but is not a substitute for professional medical advice, diagnosis, or treatment.</p>
+        </details>
+
+        <details class="rounded-2xl border border-gray-200 overflow-hidden group">
+          <summary class="px-6 py-4 cursor-pointer font-bold flex items-center justify-between hover:bg-light transition-colors">
+            How does the AI detect crises?
+            <span class="text-brand group-open:rotate-45 transition-transform text-xl">+</span>
+          </summary>
+          <p class="px-6 pb-4 text-sm text-dark/60">TeenZen scans every message for crisis keywords (self-harm, suicidal ideation, hopelessness). Critical flags instantly alert the assigned therapist via Slack and email, and the 988 Suicide & Crisis Lifeline is always shown to the user.</p>
+        </details>
+
+        <details class="rounded-2xl border border-gray-200 overflow-hidden group">
+          <summary class="px-6 py-4 cursor-pointer font-bold flex items-center justify-between hover:bg-light transition-colors">
+            Is my data private and secure?
+            <span class="text-brand group-open:rotate-45 transition-transform text-xl">+</span>
+          </summary>
+          <p class="px-6 pb-4 text-sm text-dark/60">Yes. All data is encrypted in transit (HTTPS) and at rest. Passwords use bcrypt hashing. We do not sell your data or use it to train AI models. Chat messages are processed by Groq's API but not retained for training.</p>
+        </details>
+
+        <details class="rounded-2xl border border-gray-200 overflow-hidden group">
+          <summary class="px-6 py-4 cursor-pointer font-bold flex items-center justify-between hover:bg-light transition-colors">
+            What age is TeenZen designed for?
+            <span class="text-brand group-open:rotate-45 transition-transform text-xl">+</span>
+          </summary>
+          <p class="px-6 pb-4 text-sm text-dark/60">TeenZen is designed for ages 13-19. Users must be at least 13 to create an account. Parental or guardian awareness is recommended for users under 18.</p>
+        </details>
+
+        <details class="rounded-2xl border border-gray-200 overflow-hidden group">
+          <summary class="px-6 py-4 cursor-pointer font-bold flex items-center justify-between hover:bg-light transition-colors">
+            What languages does TeenZen support?
+            <span class="text-brand group-open:rotate-45 transition-transform text-xl">+</span>
+          </summary>
+          <p class="px-6 pb-4 text-sm text-dark/60">TeenZen supports English, Arabic (with full RTL layout), Spanish, and French. The AI chatbot responds in the selected language.</p>
+        </details>
+
+        <details class="rounded-2xl border border-gray-200 overflow-hidden group">
+          <summary class="px-6 py-4 cursor-pointer font-bold flex items-center justify-between hover:bg-light transition-colors">
+            How do session summaries work?
+            <span class="text-brand group-open:rotate-45 transition-transform text-xl">+</span>
+          </summary>
+          <p class="px-6 pb-4 text-sm text-dark/60">During a video session, audio is recorded (with patient consent) and transcribed via Whisper AI. The transcript is then processed by our LLM to generate structured SOAP clinical notes or Fathom-style general summaries with key topics, action items, and notable moments.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 bg-dark text-white">
+    <div class="max-w-4xl mx-auto px-6 text-center fade-in">
+      <h2 class="text-4xl md:text-5xl font-black mb-6">Ready to Support<br/><span class="text-brand">Teen Mental Health?</span></h2>
+      <p class="text-lg text-white/60 mb-10 max-w-xl mx-auto">Join TeenZen today. Free for teens, powerful for therapists, scalable for schools.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://cdw8481.github.io/teen.zen/chat/" class="bg-brand text-white px-8 py-4 rounded-2xl text-lg font-bold hover:bg-brand/90 transition-all shadow-xl shadow-brand/30">
+          Open App Free
+        </a>
+        <a href="mailto:contact@teenzen.com" class="px-8 py-4 rounded-2xl text-lg font-bold border-2 border-white/20 hover:border-brand transition-all">
+          Contact Sales
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark border-t border-white/10 py-12 text-white/40">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-6 h-6 rounded-md bg-brand flex items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 3c-4.97 0-9 3.58-9 8 0 2.1.84 4.03 2.25 5.5L4 21l4.5-1.25C9.97 20.56 10.95 21 12 21c4.97 0 9-3.58 9-8s-4.03-8-9-8z"/></svg>
+            </div>
+            <span class="text-sm font-bold text-white">TeenZen</span>
+          </div>
+          <p class="text-xs leading-relaxed">AI-guided emotional growth platform for teenagers. Not a substitute for professional medical care.</p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-white/60 mb-3">Product</p>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#features" class="hover:text-brand transition-colors">Features</a></li>
+            <li><a href="#pricing" class="hover:text-brand transition-colors">Pricing</a></li>
+            <li><a href="https://cdw8481.github.io/teen.zen/chat/" class="hover:text-brand transition-colors">Open App</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-white/60 mb-3">Legal</p>
+          <ul class="space-y-2 text-xs">
+            <li><a href="https://cdw8481.github.io/teen.zen/privacy/" class="hover:text-brand transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-brand transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-white/60 mb-3">Crisis Resources</p>
+          <ul class="space-y-2 text-xs">
+            <li>988 Suicide & Crisis Lifeline</li>
+            <li>Text HELLO to 741741</li>
+            <li>Emergency: Call 911</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs">&copy; 2026 TeenZen. All rights reserved.</p>
+        <p class="text-xs">Built with Llama 4 + Groq &bull; SSL Encrypted &bull; HIPAA-Compliant Ready</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll animation script -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
